@@ -1,0 +1,189 @@
+.admin-body{min-height:100vh}.admin-main{max-width:1180px;margin:0 auto;padding:65px 5% 100px}.admin-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.admin-heading h1{font-size:clamp(38px,5vw,58px);margin:10px 0}.muted,.form-hint{font-size:12px;color:var(--muted);line-height:1.7}.notice{padding:13px 16px;background:#eeeee7;color:#626456;font-size:12px;margin-bottom:22px}.notice.error{background:#f6e9e5;color:#963f2c}.notice.success{background:#e8eee4;color:#45613e}.admin-panel{background:#fffefa;border:1px solid var(--line);padding:28px}.admin-panel.narrow{max-width:430px}.admin-panel h2{font-size:27px;margin:0 0 23px}.admin-panel label{display:block;font-size:11px;font-weight:700;margin-bottom:17px}.admin-panel input:not([type=file]):not([type=checkbox]),.admin-panel select,.admin-panel textarea{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);background:#fffefa;font:inherit;font-size:12px;color:var(--ink);outline-color:var(--olive)}.admin-panel input[type=file]{display:block;margin-top:9px;font-size:11px;max-width:100%}.admin-panel textarea{resize:vertical}.admin-panel .dark-button{font-family:var(--sans)}.text-button{border:0;background:none;color:var(--olive);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer}.outline-button{background:transparent;border:1px solid var(--line);padding:10px 16px;font:inherit;font-size:11px;cursor:pointer}.admin-layout{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(380px,1.15fr);gap:22px;align-items:start}.form-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.form-title h2{margin:0}.check-label{display:flex!important;align-items:center;gap:9px}.check-label input{accent-color:var(--olive)}.image-preview-wrap{margin:-4px 0 18px;display:flex;align-items:center;gap:12px;font-size:10px;color:var(--muted)}.image-preview{width:70px;height:70px;object-fit:cover;background:#eee}.count{background:#eeeee7;padding:6px 10px;font-size:10px}.inventory-list{display:flex;flex-direction:column}.inventory-item{display:grid;grid-template-columns:66px 1fr auto;gap:13px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.inventory-item img{width:66px;height:76px;object-fit:cover;background:#eee}.inventory-item strong{display:block;font-size:11px}.inventory-item small{display:block;color:var(--muted);font-size:9px;margin-top:5px}.inventory-actions{display:flex;flex-direction:column;gap:8px}.inventory-actions button{border:1px solid var(--line);background:transparent;padding:7px 9px;font:inherit;font-size:9px;cursor:pointer}.inventory-actions button:hover{background:#eeeee7}.empty-list{font-size:12px;color:var(--muted);padding:18px 0}.hidden{display:none!important}@media(max-width:800px){.admin-layout{grid-template-columns:1fr}.admin-main{padding-top:40px}}@media(max-width:500px){.admin-panel{padding:20px}.admin-heading{align-items:flex-start;gap:12px}}
+/* Уменьшение фотографий в административной панели */
+.review-admin-image {
+    display: block;
+    width: 120px !important;
+    height: 120px !important;
+    max-width: 120px !important;
+    max-height: 120px !important;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+/* ===== НОВОЕ ОФОРМЛЕНИЕ КАРТОЧЕК ОТЗЫВОВ ===== */
+
+#reviews-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.review-admin-card {
+    min-width: 0;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #deddd5;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(36, 37, 33, 0.04);
+    transition: box-shadow .2s, transform .2s;
+}
+
+.review-admin-card:hover {
+    box-shadow: 0 7px 22px rgba(36, 37, 33, 0.08);
+    transform: translateY(-2px);
+}
+
+.review-admin-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eeeDE7;
+}
+
+.review-admin-head strong {
+    display: block;
+    color: #242521;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.review-admin-head small {
+    display: block;
+    color: #77786f;
+    font-size: 11px;
+}
+
+.review-status {
+    display: inline-block;
+    padding: 7px 11px;
+    background: #f3efe3;
+    color: #817044;
+    border-radius: 20px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.review-admin-stars {
+    margin: 18px 0 12px;
+    color: #b58b54;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.review-admin-text {
+    padding: 14px;
+    margin: 0 0 15px;
+    background: #f7f6f2;
+    border-radius: 8px;
+    color: #242521;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.review-admin-image {
+    display: block;
+    width: 150px !important;
+    height: 150px !important;
+    max-width: 100% !important;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 12px 0 18px;
+}
+
+.review-verified-state {
+    margin: 14px 0 8px;
+    color: #77786f;
+    font-size: 11px;
+}
+
+.review-admin-date {
+    display: block;
+    color: #99998f;
+    font-size: 10px;
+    margin-bottom: 18px;
+}
+
+.review-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 15px;
+    border-top: 1px solid #eeeDE7;
+}
+
+.review-admin-actions button {
+    padding: 10px 13px;
+    border: 1px solid #deddd5;
+    border-radius: 6px;
+    background: #fff;
+    color: #242521;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.review-admin-actions button:hover:not(:disabled) {
+    background: #f0f0e9;
+    border-color: #777c62;
+}
+
+.review-admin-actions button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.review-admin-actions button:first-child {
+    background: #777c62;
+    border-color: #777c62;
+    color: #fff;
+}
+
+.review-admin-actions button:first-child:hover {
+    background: #62674f;
+}
+
+.review-admin-actions button:nth-child(2) {
+    background: #e9eee2;
+    border-color: #d7dfca;
+    color: #526044;
+}
+
+.review-admin-actions button:nth-child(2):hover {
+    background: #dce5d2;
+}
+
+.review-admin-actions button:nth-child(3) {
+    color: #926b52;
+}
+
+.review-admin-actions .danger-button {
+    color: #a44f48;
+    border-color: #ead4d1;
+}
+
+.review-admin-actions .danger-button:hover {
+    background: #fbefed;
+    border-color: #d9aaa5;
+}
+
+@media (max-width: 800px) {
+    #reviews-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .review-admin-card {
+        padding: 17px;
+    }
+
+    .review-admin-actions button {
+        flex: 1 1 auto;
+    }
+}
