@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STITCH STUDIO — готовые изделия с машинной вышивкой.">
+<title>STITCH STUDIO — изделия с машинной вышивкой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=poLXcd9H3kQUHAKMEp9Qe8YUCo_SDnRfqFXWXxDn4o-JsMu5p0hYfpFTO8JENBq2T5CgVF4etx76Or_Hou8GzUCah1QjE0y6L_5Wg3C3tLusnaZw65Cu8eikQO8veSKv5nv6l0dlxFd1sqVEwwHcrmR40T7nkTDuVmMPBJH9Irbbn9zmzaw8YYI7QO9QpTpEqfeHlnDAsVmAzwphRCLycqpLaFU7wuTCgP7rXcS6vcqsDRhs0Xd5Z4EISZVfosCimZp_gX3tae8uwUItO2qpzpzrQGt8fTfvMfMW2-FoaepsdrRtfeBPDEbbK-ldCtBj" charset="UTF-8"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body id="top">
+<header class="site-header">
+  <a class="brand" href="index.html">STITCH <span>STUDIO</span></a>
+  <nav>
+    <a href="#catalog">Каталог</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#about">О нас</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a class="header-cta" href="#contacts">Связаться <span>↗</span></a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">МАШИННАЯ ВЫШИВКА · ГОТОВЫЕ ИЗДЕЛИЯ</p>
+      <h1>Вещи с характером<br><em>Детали с душой</em></h1>
+      <p class="hero-text">Небольшая коллекция вещей, в которых аккуратная машинная вышивка становится главным акцентом.</p>
+      <a class="dark-button" href="#catalog">Смотреть каталог <span>↓</span></a>
+    </div>
+    <div class="hero-art">
+      <div class="hero-photo"></div>
+      <div class="hero-note">СДЕЛАНО С ЛЮБОВЬЮ<br>К МЕЛОЧАМ</div>
+      <span class="hero-index">01 / STITCH COLLECTION</span>
+    </div>
+  </section>
+
+  <section class="intro-strip" id="about">
+    <span>01 — ВЫБРАННЫЕ МАТЕРИАЛЫ</span>
+    <span>02 — АККУРАТНАЯ МАШИННАЯ ВЫШИВКА</span>
+    <span>03 — ГОТОВО К ОТПРАВКЕ</span>
+  </section>
+
+  <section class="catalog-section" id="catalog">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">КОЛЛЕКЦИЯ STITCH STUDIO</p>
+        <h2>Каталог изделий</h2>
+      </div>
+      <p class="section-side">Выберите изделие и напишите нам,<br>чтобы уточнить детали заказа.</p>
+    </div>
+    <div class="catalog-tools">
+      <div class="filters" id="filters">
+        <button class="filter active" data-cat="all">Все изделия</button>
+        <button class="filter" data-cat="Одежда">Одежда</button>
+        <button class="filter" data-cat="Сумки и аксессуары">Сумки и аксессуары</button>
+        <button class="filter" data-cat="Домашний текстиль">Домашний текстиль</button>
+        <button class="filter" data-cat="Нашивки и шевроны">Нашивки и шевроны</button>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Найти изделие…" aria-label="Поиск товаров">
+    </div>
+    <div id="catalog-status" class="status">Загружаем каталог…</div>
+    <div id="product-grid" class="product-grid"></div>
+  </section>
+
+  <section class="reviews-section" id="reviews">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">МНЕНИЕ НАШИХ ПОКУПАТЕЛЕЙ</p>
+        <h2>Отзывы покупателей</h2>
+      </div>
+      <p class="section-side">
+        Реальные впечатления о готовых изделиях STITCH STUDIO
+      </p>
+    </div>
+
+    <div id="reviews-status" class="reviews-status">
+      Загружаем отзывы...
+    </div>
+
+    <div id="reviews-grid" class="reviews-grid"></div>
+
+    <div class="review-form-wrap">
+      <div>
+        <p class="eyebrow">ВАШЕ МНЕНИЕ ВАЖНО</p>
+        <h2>Оставить отзыв</h2>
+        <p class="review-form-description">
+          Расскажите о приобретённом изделии и поделитесь фотографией.
+          Отзыв появится на сайте после проверки.
+        </p>
+      </div>
+
+      <form id="review-form" class="review-form">
+        <label for="review-name">Ваше имя</label>
+        <input
+          id="review-name"
+          name="name"
+          type="text"
+          maxlength="80"
+          placeholder="Как к вам обращаться?"
+          required
+        >
+
+        <label for="review-product">Какое изделие вы приобрели?</label>
+        <input
+          id="review-product"
+          name="product"
+          type="text"
+          maxlength="120"
+          placeholder="Название изделия"
+          required
+        >
+
+        <label for="review-rating">Ваша оценка</label>
+        <select id="review-rating" name="rating" required>
+          <option value="">Выберите оценку</option>
+          <option value="5">★★★★★ — Отлично</option>
+          <option value="4">★★★★☆ — Хорошо</option>
+          <option value="3">★★★☆☆ — Нормально</option>
+          <option value="2">★★☆☆☆ — Плохо</option>
+          <option value="1">★☆☆☆☆ — Очень плохо</option>
+        </select>
+
+        <label for="review-text">Ваш отзыв</label>
+        <textarea
+          id="review-text"
+          name="text"
+          rows="5"
+          maxlength="1500"
+          placeholder="Поделитесь впечатлениями..."
+          required
+        ></textarea>
+
+        <label for="review-photo">Фотография изделия</label>
+        <input
+          id="review-photo"
+          name="photo"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          required
+        >
+
+        <label class="review-confirm">
+          <input
+            id="review-purchase"
+            name="purchase"
+            type="checkbox"
+            required
+          >
+          <span>Подтверждаю, что приобрёл(а) это изделие</span>
+        </label>
+
+        <button class="dark-button review-submit" type="submit">
+          Отправить отзыв
+        </button>
+
+        <p id="review-form-status" class="review-form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="about-band">
+    <div>
+      <p class="eyebrow">НЕ МАССОВОЕ ПРОИЗВОДСТВО</p>
+      <h2>Маленькие детали,<br><em>которые остаются</em></h2>
+    </div>
+    <p>Мы собираем коллекцию готовых изделий с машинной вышивкой. Каждая вещь — самостоятельный предмет, который можно выбрать и заказать напрямую у нас.</p>
+  </section>
+
+  <section class="contact-section" id="contacts">
+    <div>
+      <p class="eyebrow">ЕСТЬ ВОПРОСЫ?</p>
+      <h2>Давайте знакомиться</h2>
+      <p>Напишите нам, чтобы узнать о наличии, доставке и деталях заказа.</p>
+    </div>
+    <div class="contact-links">
+      <a href="#" data-contact="whatsapp">WhatsApp <span>↗</span></a>
+      <a href="#" data-contact="telegram">Telegram <span>↗</span></a>
+      <a href="#" data-contact="phone">Телефон <span>↗</span></a>
+      <a href="#" data-contact="email">Email <span>↗</span></a>
+      <small>Контактные ссылки добавляются перед публикацией сайта.</small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#top">STITCH <span>STUDIO</span></a>
+  <span>© <span id="year"></span> STITCH STUDIO</span>
+  <a href="admin.html">Управление каталогом ↗</a>
+</footer>
+
+<div class="modal-backdrop" id="product-modal" aria-hidden="true">
+  <div class="product-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+    <img id="modal-image" alt="">
+
+    <div class="modal-info">
+      <p class="eyebrow" id="modal-category"></p>
+      <h2 id="modal-name"></h2>
+      <p id="modal-description"></p>
+      <strong id="modal-price"></strong>
+      <a class="dark-button" id="order-link" href="#contacts">Уточнить наличие ↗</a>
+
+      <section class="product-reviews">
+        <h3>Отзывы покупателей</h3>
+
+        <div id="product-reviews-list">
+          Загрузка отзывов...
+        </div>
+
+        <h4>Оставить отзыв</h4>
+
+        <form id="product-review-form">
+          <input
+            id="product-review-name"
+            type="text"
+            placeholder="Ваше имя"
+            required
+          >
+
+          <select id="product-review-rating" required>
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★</option>
+            <option value="3">★★★</option>
+            <option value="2">★★</option>
+            <option value="1">★</option>
+          </select>
+
+          <textarea
+            id="product-review-text"
+            placeholder="Ваш отзыв"
+            required
+          ></textarea>
+
+          <input
+            id="product-review-photo"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+          >
+
+          <label>
+            <input
+              id="product-review-purchase"
+              type="checkbox"
+              required
+            >
+            Подтверждаю, что покупал(а) этот товар
+          </label>
+
+          <button type="submit">Отправить отзыв</button>
+          <p id="product-review-status"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
